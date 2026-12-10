@@ -1,0 +1,7 @@
+# Payment receipts are private: only api/payment_proof.php may serve them.
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Deny from all
+</IfModule>

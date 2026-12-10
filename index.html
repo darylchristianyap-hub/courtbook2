@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CourtBook – Book It. Play It.</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+<script>try{var t=localStorage.getItem("cb-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="assets/css/style.css"></head>
+<body>
+<nav class="top"><a class="logo" href="index.html"><img src="assets/images/pickleball-icon.svg" alt="" width="36" height="36">CourtBook</a>
+  <div class="links"><a href="#courts">Courts</a><a href="#hours">Hours</a><a href="booking.html#mine">My Bookings</a><span id="nav-auth" class="links"></span><a class="btn" href="booking.html">Book a Court</a></div></nav>
+<main class="wrap">
+  <section class="hero"><div><span class="pill">Online court reservations</span><h1>Book It.<br>Play It.</h1>
+    <p>See live court availability, pick a time, pay your deposit and get an instant confirmation. No calls, no waiting.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="booking.html">Book a Court</a><a class="btn ghost" href="booking.html">View availability</a></div></div>
+    <div id="courts"><div class="court-art"><div class="lines"><b></b><span></span><u style="top:35%"></u><u style="top:65%"></u></div>
+      <div class="meta"><div><div style="font-weight:700;font-size:20px" id="f-name">Court 1 · Featured</div><div style="font-size:14px;opacity:.9">Indoor · 1 hour slots</div></div><div class="tag" id="f-open">Checking today's slots…</div></div></div></div></section>
+  <section class="info" id="hours"></section>
+</main>
+<footer class="site"><div><b>CourtBook</b><br>courtbook@gmail.com · 0908-818-4444</div><div><a href="#">Facebook</a><a href="#">Instagram</a></div></footer>
+<script src="assets/js/app.js"></script>
+<script>
+(async () => {
+  try {
+    const r = await initSession(), v = r.venue;
+    const c = await api('api/get_courts.php'), list = c.courts, first = list[0];
+    const peak = Math.max(...list.map(x => +x.peak_rate || +x.hourly_rate)), off = Math.min(...list.map(x => +x.offpeak_rate || +x.hourly_rate));
+    $('#hours').innerHTML = [['Open daily', `${fmtTime(v.open_time)} – ${fmtTime(v.close_time)}`, 'Book up to ' + v.advance_days + ' days ahead'], ['Courts', `${list.length} indoor court${list.length === 1 ? '' : 's'}`, list.map(x => x.court_name).join(', ')],
+      ['Rates', `${peak === off ? peso(peak) : peso(off) + ' off-peak · ' + peso(peak) + ' peak'}`, 'Per court, per hour'], ['Find us', 'Panabo City, Davao del Norte', 'Free cancellation ' + v.free_cancel_hours + 'h ahead']]
+      .map(([a, b, d]) => `<div><small>${esc(a)}</small><strong>${esc(b)}</strong><span>${esc(d)}</span></div>`).join('');
+    if (first) $('#f-name').textContent = first.court_name + ' · Featured';
+    const a = await api('api/get_availability.php?date=' + ymd(new Date()));
+    const n = a.courts.reduce((s, ct) => s + ct.slots.filter(x => x.status === 'available').length, 0);
+    $('#f-open').textContent = n ? `${n} slots open today` : 'Book for tomorrow';
+  } catch (e) { $('#f-open').textContent = 'Book a court'; toast(e.message, true); }
+})();
+</script></body></html>

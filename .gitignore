@@ -1,0 +1,14 @@
+config/payments.php
+config/mail.php
+config/sms.php
+check.php
+uploads/avatars/*
+uploads/proofs/*
+uploads/qr/*
+!uploads/avatars/.htaccess
+!uploads/avatars/.gitkeep
+!uploads/proofs/.htaccess
+!uploads/proofs/.gitkeep
+!uploads/qr/.htaccess
+!uploads/qr/.gitkeep
+uploads/avatars/u*

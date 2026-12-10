@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff Dashboard – CourtBook</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+<script>try{var t=localStorage.getItem("cb-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="assets/css/style.css"></head>
+<body class="app" data-page="admin">
+<div id="gate" class="wrap" style="padding:80px 0;text-align:center"><div class="card" style="max-width:440px;margin:0 auto"><h2>Staff sign in</h2><p style="color:var(--mute)">This area is for CourtBook staff and administrators.</p><button class="btn" id="g-login">Log in</button> <a class="btn ghost" href="index.html">Back to site</a></div></div>
+<div class="shell" id="shell" hidden>
+  <aside class="side">
+    <div class="side-top"><a class="logo" href="index.html"><img src="assets/images/pickleball-icon.svg" alt="" width="36" height="36">CourtBook</a><span class="role-chip" id="role"></span></div>
+    <nav id="menu" aria-label="Staff sections"></nav>
+    <div class="side-foot"><div id="nav-auth" class="side-user"></div></div>
+  </aside>
+  <main class="mainA" id="main"></main>
+</div>
+<script src="assets/js/app.js"></script><script src="assets/js/admin.js"></script>
+</body></html>

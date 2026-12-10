@@ -1,0 +1,7 @@
+.git
+.gitignore
+tests
+check.php
+uploads/avatars/*
+uploads/proofs/*
+uploads/qr/*
